@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wisata Nusantara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+      <div class="max-w-7xl mx-auto px-4 flex justify-between items-center py-3">
+        <h1 class="text-2xl font-bold text-blue-600">WisataNusa</h1>
+        <button id="menu-btn" class="md:hidden text-gray-700">☰</button>
+        <ul id="menu" class="hidden md:flex space-x-6">
+          <li><a href="#home" class="hover:text-blue-600">Beranda</a></li>
+          <li><a href="#destinasi" class="hover:text-blue-600">Destinasi</a></li>
+          <li><a href="#galeri" class="hover:text-blue-600">Galeri</a></li>
+          <li><a href="#harga" class="hover:text-blue-600">Kalkulator</a></li>
+          <li><a href="#cuaca" class="hover:text-blue-600">Cuaca</a></li>
+          <li><a href="#kontak" class="hover:text-blue-600">Kontak</a></li>
+        </ul>
+      </div>
+      <ul id="mobile-menu" class="md:hidden hidden bg-white px-4 pb-4 space-y-2">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#destinasi">Destinasi</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#harga">Kalkulator</a></li>
+        <li><a href="#cuaca">Cuaca</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" 
+      class="relative pt-24 text-white text-center py-40 bg-cover bg-center"
+      style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');">
+      <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+      <div class="relative z-10">
+        <h2 class="text-5xl font-extrabold mb-4 drop-shadow-lg">Jelajahi Keindahan Nusantara</h2>
+        <p class="text-xl mb-6 drop-shadow-md">Temukan destinasi terbaik dari Sabang sampai Merauke</p>
+        <a href="#destinasi" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold shadow-md transition">Lihat Destinasi</a>
+      </div>
+    </section>
+
+    <!-- 6 Destinasi Wisata -->
+    <section id="destinasi" class="max-w-7xl mx-auto px-4 py-16">
+      <h3 class="text-3xl font-bold text-center mb-10 text-blue-600">Destinasi Populer</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Bali -->
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden hover:scale-105 transition">
+          <img src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h4 class="text-xl font-semibold">Bali</h4>
+            <p class="text-sm mt-2">Pulau Dewata dengan pantai indah dan budaya unik.</p>
+            <button onclick="toggleDetail(this)" class="mt-3 text-blue-600 font-semibold hover:underline">Detail</button>
+            <p class="hidden mt-2 text-sm text-gray-700">
+              Bali terkenal dengan pantai Kuta, Ubud yang menenangkan, dan upacara keagamaan yang sarat makna.
+              Selain wisata alam, pengunjung dapat menikmati kuliner khas, spa tradisional, dan seni tari Bali.
+            </p>
+          </div>
+        </div>
+
+        <!-- Raja Ampat -->
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden hover:scale-105 transition">
+          <img src="https://images.unsplash.com/photo-1502786129293-79981df4e689?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h4 class="text-xl font-semibold">Raja Ampat</h4>
+            <p class="text-sm mt-2">Surga bawah laut dengan pemandangan karang memukau.</p>
+            <button onclick="toggleDetail(this)" class="mt-3 text-blue-600 font-semibold hover:underline">Detail</button>
+            <p class="hidden mt-2 text-sm text-gray-700">
+              Raja Ampat adalah gugusan pulau di Papua Barat yang menawarkan keindahan laut terbaik di dunia.
+              Airnya jernih, terumbu karangnya menakjubkan, dan kehidupan lautnya sangat beragam.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bromo -->
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden hover:scale-105 transition">
+          <img src="https://images.unsplash.com/photo-1554189097-ffe88e998a2b?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h4 class="text-xl font-semibold">Bromo</h4>
+            <p class="text-sm mt-2">Gunung legendaris dengan panorama matahari terbit menawan.</p>
+            <button onclick="toggleDetail(this)" class="mt-3 text-blue-600 font-semibold hover:underline">Detail</button>
+            <p class="hidden mt-2 text-sm text-gray-700">
+              Gunung Bromo di Jawa Timur menawarkan pemandangan spektakuler. 
+              Wisatawan bisa menunggang kuda di lautan pasir, menyaksikan sunrise di Penanjakan, 
+              dan menikmati udara pegunungan yang segar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Labuan Bajo -->
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden hover:scale-105 transition">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h4 class="text-xl font-semibold">Labuan Bajo</h4>
+            <p class="text-sm mt-2">Gerbang menuju Taman Nasional Komodo yang eksotis.</p>
+            <button onclick="toggleDetail(this)" class="mt-3 text-blue-600 font-semibold hover:underline">Detail</button>
+            <p class="hidden mt-2 text-sm text-gray-700">
+              Labuan Bajo di Nusa Tenggara Timur adalah titik awal menuju pulau Komodo.
+              Di sini, wisatawan bisa snorkeling, diving, atau menikmati keindahan Pink Beach dan bukit Sylvia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Yogyakarta -->
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden hover:scale-105 transition">
+          <img src="jogja.webp" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h4 class="text-xl font-semibold">Yogyakarta</h4>
+            <p class="text-sm mt-2">Kota budaya dan jantung seni tradisional Jawa.</p>
+            <button onclick="toggleDetail(this)" class="mt-3 text-blue-600 font-semibold hover:underline">Detail</button>
+            <p class="hidden mt-2 text-sm text-gray-700">
+              Yogyakarta dikenal dengan Candi Borobudur, Keraton, dan Malioboro.
+              Selain itu, kamu bisa menjelajah kuliner gudeg, bakpia, dan pertunjukan wayang kulit yang ikonik.
+            </p>
+          </div>
+        </div>
+
+        <!-- Danau Toba -->
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden hover:scale-105 transition">
+          <img src="toba.webp" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h4 class="text-xl font-semibold">Danau Toba</h4>
+            <p class="text-sm mt-2">Danau vulkanik terbesar di dunia dengan pulau Samosir di tengahnya.</p>
+            <button onclick="toggleDetail(this)" class="mt-3 text-blue-600 font-semibold hover:underline">Detail</button>
+            <p class="hidden mt-2 text-sm text-gray-700">
+              Danau Toba di Sumatera Utara menawarkan panorama spektakuler.
+              Di tengahnya terdapat Pulau Samosir yang kaya budaya Batak, air terjun menawan, dan suasana sejuk alami.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+<!-- Galeri -->
+<section id="galeri" class="bg-gray-100 py-16">
+  <h3 class="text-3xl font-bold text-center text-blue-600 mb-8">Galeri Wisata</h3>
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 px-4">
+    
+    <div class="overflow-hidden rounded-lg">
+      <img src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=400&q=80"
+           class="w-full h-52 object-cover object-center hover:scale-105 transition-transform duration-300" alt="Bali">
+    </div>
+
+    <div class="overflow-hidden rounded-lg">
+      <img src="https://images.unsplash.com/photo-1502786129293-79981df4e689?auto=format&fit=crop&w=400&q=80"
+           class="w-full h-52 object-cover object-center hover:scale-105 transition-transform duration-300" alt="Raja Ampat">
+    </div>
+
+    <div class="overflow-hidden rounded-lg">
+      <img src="jogja.webp"
+           class="w-full h-52 object-cover object-center hover:scale-105 transition-transform duration-300" alt="Yogyakarta">
+    </div>
+
+    <div class="overflow-hidden rounded-lg">
+      <img src="toba.webp"
+           class="w-full h-52 object-cover object-center hover:scale-105 transition-transform duration-300" alt="Danau Toba">
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Kalkulasi Harga -->
+    <section id="harga" class="max-w-4xl mx-auto py-16 px-4 text-center">
+      <h3 class="text-3xl font-bold text-blue-600 mb-8">Kalkulasi Harga Berdasarkan Jarak</h3>
+      <div class="bg-white p-6 rounded-lg shadow-lg">
+        <input id="jarak" type="number" placeholder="Masukkan jarak (km)" class="border rounded p-2 w-1/2 mb-4">
+        <button onclick="hitungHarga()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Hitung</button>
+        <p id="hasil" class="mt-4 text-lg font-semibold"></p>
+      </div>
+    </section>
+
+    <!-- Cuaca -->
+    <section id="cuaca" class="bg-blue-50 py-16 text-center">
+      <h3 class="text-3xl font-bold text-blue-600 mb-6">Cuaca Real-Time (BMKG)</h3>
+      <div id="data-cuaca" class="text-lg">Memuat data cuaca...</div>
+    </section>
+
+    <!-- Form Kontak -->
+    <section id="kontak" class="max-w-4xl mx-auto py-16 px-4">
+      <h3 class="text-3xl font-bold text-center text-blue-600 mb-8">Hubungi Kami</h3>
+      <form class="bg-white p-6 rounded-lg shadow-lg space-y-4">
+        <input type="text" placeholder="Nama" class="w-full border p-2 rounded" required>
+        <input type="email" placeholder="Email" class="w-full border p-2 rounded" required>
+        <textarea placeholder="Pesan" class="w-full border p-2 rounded" required></textarea>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Kirim</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-600 text-white text-center py-6">
+      <p>&copy; 2025 WisataNusa. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+      // Menu toggle
+      document.getElementById('menu-btn').onclick = () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      };
+
+      // Kalkulasi harga
+      function hitungHarga() {
+        const jarak = document.getElementById('jarak').value;
+        if (!jarak || jarak <= 0) {
+          document.getElementById('hasil').innerText = "Masukkan jarak yang valid!";
+          return;
+        }
+        const hargaPerKm = 2500;
+        const total = jarak * hargaPerKm;
+        document.getElementById('hasil').innerText = `Total harga perjalanan: Rp ${total.toLocaleString()}`;
+      }
+
+      // Tampilkan detail destinasi
+      function toggleDetail(btn) {
+        const detail = btn.nextElementSibling;
+        detail.classList.toggle('hidden');
+        btn.innerText = detail.classList.contains('hidden') ? "Detail" : "Tutup";
+      }
+
+      // Cuaca (dummy)
+      async function ambilCuaca() {
+        try {
+          const res = await fetch("https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=Kota%20Jakarta");
+          const data = await res.json();
+          const kota = data.data[0].lokasi.nama;
+          const suhu = data.data[0].cuaca[0].t;
+          const kondisi = data.data[0].cuaca[0].weather_desc;
+          document.getElementById("data-cuaca").innerText = `${kota}: ${kondisi}, ${suhu}°C`;
+        } catch (e) {
+          document.getElementById("data-cuaca").innerText = "Gagal memuat data cuaca.";
+        }
+      }
+      ambilCuaca();
+    </script>
+  </body>
+</html>
